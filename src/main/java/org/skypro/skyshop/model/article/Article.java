@@ -1,5 +1,6 @@
 package org.skypro.skyshop.model.article;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.skypro.skyshop.model.search.Searchable;
 
 import java.util.Objects;
@@ -12,10 +13,10 @@ public class Article implements Searchable {
     private final String title;
     private final String text;
 
-    public Article(String title, String text, UUID id) {
+    public Article(UUID id, String title, String text) {
+        this.id = id;
         this.title = title;
         this.text = text;
-        this.id = id;
     }
 
     public String getTitle() {
@@ -27,11 +28,13 @@ public class Article implements Searchable {
         return title + '\n' + text;
     }
 
+    @JsonIgnore
     @Override
     public String searchTerm() {
         return toString();
     }
 
+    @JsonIgnore
     @Override
     public String getContent() {
         return TERM_ARTICLE;
