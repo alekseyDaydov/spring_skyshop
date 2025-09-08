@@ -1,5 +1,6 @@
 package org.skypro.skyshop.model.product;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.skypro.skyshop.model.search.Searchable;
 
 import java.util.Objects;
@@ -10,12 +11,13 @@ public abstract class Product implements Searchable {
     private final String name;
     private final UUID id;
 
-    public Product(String name, UUID id) {
+    public Product(UUID id, String name) {
+        this.id = id;
         if (("null" == name) || name.isBlank()) {
             throw new IllegalArgumentException("Поле Имя не может быть пустым");
         }
         this.name = name;
-        this.id = id;
+
     }
 
     public abstract boolean isSpecial();
@@ -27,11 +29,13 @@ public abstract class Product implements Searchable {
         return name;
     }
 
+    @JsonIgnore
     @Override
     public String searchTerm() {
         return getName();
     }
 
+    @JsonIgnore
     @Override
     public String getContent() {
         return TERM_PRODUCT;
