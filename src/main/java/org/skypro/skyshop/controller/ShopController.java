@@ -1,5 +1,6 @@
 package org.skypro.skyshop.controller;
 
+import org.skypro.skyshop.error.NoSuchProductException;
 import org.skypro.skyshop.model.article.Article;
 import org.skypro.skyshop.model.product.Product;
 import org.skypro.skyshop.model.search.SearchResult;
@@ -17,6 +18,7 @@ import java.util.Collection;
 public class ShopController {
     private final StorageService storageService;
     private final SearchService searchService;
+
     public ShopController(StorageService storageService, SearchService searchService) {
         this.storageService = storageService;
         this.searchService = searchService;
@@ -33,10 +35,11 @@ public class ShopController {
     }
 
     @GetMapping("/search")
-    public Collection<SearchResult> search(@RequestParam("pattern") String pattern) {
+    public Collection<SearchResult> search(@RequestParam("pattern") String pattern) throws NoSuchFieldException {
+        Collection<SearchResult> searchResults = searchService.search(pattern);
+        if (searchResults.isEmpty()) {
+            throw new NoSuchProductException("Продукт с таким ID не найден");
+        }
         return searchService.search(pattern);
     }
-
-
-
 }
